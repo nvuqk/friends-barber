@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ─── Friends Barber Custom Theme ─── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brique */
+  --color-brique-900: #4A1008;
+  --color-brique-700: #8B2500;
+  --color-brique-500: #BF3912;
+
+  /* Laiton */
+  --color-laiton-700: #8B7535;
+  --color-laiton-500: #C4A24E;
+  --color-laiton-300: #E8D5A0;
+
+  /* Charbon */
+  --color-charbon-900: #141211;
+  --color-charbon-700: #1E1C19;
+  --color-charbon-500: #2A2723;
+
+  /* Creme */
+  --color-creme-100: #FAF6EE;
+  --color-creme-300: #F0E8D8;
+  --color-creme-500: #C8B89A;
+
+  /* Teal */
+  --color-teal: #1A6B5A;
+
+  /* Fonts */
+  --font-display: var(--font-oswald);
+  --font-label: var(--font-bebas-neue);
+  --font-body: var(--font-dm-sans);
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ─── */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-charbon-900);
+  color: var(--color-creme-100);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-laiton-500);
+  color: var(--color-charbon-900);
+}
+
+/* ─── Noise Overlay (global grain) ─── */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-charbon-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-laiton-700);
+  border-radius: 2px;
+}
+
+/* ─── Section Alternance ─── */
+.section-dark {
+  background: var(--color-charbon-900);
+  color: var(--color-creme-100);
+}
+.section-light {
+  background: var(--color-creme-100);
+  color: var(--color-charbon-900);
+}
+.section-brique {
+  background: var(--color-brique-700);
+  color: var(--color-creme-100);
+}
+
+/* ─── Diagonal section clip ─── */
+.clip-diagonal-top {
+  clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
+  margin-top: -4vw;
+  padding-top: calc(4vw + 6rem);
+}
+.clip-diagonal-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%);
+}
+.clip-diagonal-both {
+  clip-path: polygon(0 4vw, 100% 0, 100% calc(100% - 4vw), 0 100%);
+  margin-top: -4vw;
+  padding-top: calc(4vw + 6rem);
+  padding-bottom: calc(4vw + 6rem);
+}
+
+/* ─── Marquee ─── */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+/* ─── Glow pulse ─── */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* ─── Horizontal rule laiton ─── */
+.hr-laiton {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-laiton-500), transparent);
 }
